@@ -32,3 +32,12 @@ jobs:
 
       - name: Build plugin
         run: ./gradlew shadowJar
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FancyNpcs
+          path: |
+            **/build/libs/FancyNpcs-*.jar
+            !**/*-sources.jar
+            !**/*-javadoc.jar
+          if-no-files-found: error
